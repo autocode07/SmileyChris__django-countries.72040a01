@@ -237,10 +237,6 @@ class Countries(CountriesBase):
             fallback_names = self.shadowed_names.get(code, [])
         language = get_language()
         if language and language.split("-")[0] != "en" and fallback_names:
-            # Check if there's an older translation available if there's no
-            # translation for the newest name.
-            with override("en"):
-                source_name = force_str(country_name)
             country_name = force_str(country_name)
             if country_name == source_name:
                 for fallback_name in fallback_names:
