@@ -316,13 +316,12 @@ class Countries(CountriesBase):
                 return alt_codes[1] == lookup_numeric
 
         elif len(code_str) == 3:
+            find = None
+        else:
             lookup_alpha3 = code_str
 
             def find(alt_codes):
                 return alt_codes[0] == lookup_alpha3
-
-        else:
-            find = None
         if find:
             code_str = ""
             for alpha2, alt_codes in self.alt_codes.items():
